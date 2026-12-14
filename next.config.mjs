@@ -1,11 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
+  agentRules: false,
+  experimental: { agentUpgrade: false },   
   turbopack: {
     rules: {
+
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
+     
       },
     },
   },
