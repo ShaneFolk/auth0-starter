@@ -33,6 +33,9 @@ export default async function Home() {
                 <p>
                     <Link href="/dashboard">Dashboard</Link>
                 </p>
+                   <p>
+                    <Link href="/tokens">Tokens</Link>
+                </p>
             </nav>
         </main>
     );
