@@ -89,6 +89,18 @@ Open http://localhost:3000 and click **Log in**.
   3. Expected: real token → **200**, one letter changed → **401 Invalid token**,
      no token → **401 Missing token**
 
+## Screenshots
+
+Token viewer (`/tokens`): the decoded access token and ID token for the logged-in user
+
+![Token viewer page](docs/screenshots/token-viewer.png)
+
+Protected API tested in Postman (token values blurred)
+
+| Real token → 200 | Changed token → 401 | No token → 401 |
+|---|---|---|
+| ![200 response](docs/screenshots/api-200.png) | ![401 invalid token](docs/screenshots/api-401-invalid.png) | ![401 missing token](docs/screenshots/api-401-missing.png) |
+
 ## Using this for a new site
 
 1. Click **Use this template** on GitHub to create the new repo
@@ -96,7 +108,8 @@ Open http://localhost:3000 and click **Log in**.
    between projects)
 3. Generate a **new** `AUTH0_SECRET`
 4. Delete `app/tokens` before the site goes live
-5. Add your own theme and layout. The pages are unstyled on purpose.
+5. Delete the `docs/screenshots` folder and the Screenshots section of this README
+6. Add your own theme and layout. The pages are unstyled on purpose.
 
 ## Going live (Vercel)
 
@@ -128,6 +141,7 @@ app/
   api/protected/route.js   Protected API route
 lib/
   auth0.js                 The shared Auth0 client
+docs/screenshots/          Images for this README (delete in new projects)
 proxy.js                   Runs the SDK on every request; adds the /auth/* routes
 .env.example               The variables you need, with placeholders
 ```
