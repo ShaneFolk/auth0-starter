@@ -15,6 +15,7 @@ Built with Next.js 16 (App Router, JavaScript), the official Auth0 Next.js SDK
 | `/dashboard` | Logged-in users | Protected page. Logged-out visitors are sent to log in, then returned here |
 | `/tokens` | Logged-in users | Shows the decoded access token and ID token (learning tool, remove before going live) |
 | `/api/protected` | Callers with a valid access token | Checks the token's signature, issuer, audience and expiry, then returns JSON |
+| `/api-test` | Anyone | Buttons that call `/api/protected` with a real, a changed and no token, and show the result |
 | `/auth/*` | Added by the SDK | `login`, `logout`, `callback`, `profile`, `access-token` |
 
 ## What you need
@@ -83,10 +84,11 @@ Open http://localhost:3000 and click **Log in**.
 - **Login:** log in, then check that your name and email show on the home page
 - **Protected page:** log out, type `localhost:3000/dashboard`, and confirm you are
   sent to log in and then returned to the dashboard
+- **Protected API (browser):** open `localhost:3000/api-test` and click each button
 - **Protected API (Postman):**
   1. While logged in, open `localhost:3000/auth/access-token` and copy the `token` value
   2. Postman: `GET http://localhost:3000/api/protected`, Authorization → Bearer Token
-  3. Expected: real token → **200**, one letter changed → **401 Invalid token**,
+  3. Expected: real token → **200**, last few characters changed → **401 Invalid token**,
      no token → **401 Missing token**
 
 ## Screenshots
@@ -107,7 +109,7 @@ Protected API tested in Postman (token values blurred)
 2. Create a **new** Auth0 application and API for that site (don't share one
    between projects)
 3. Generate a **new** `AUTH0_SECRET`
-4. Delete `app/tokens` before the site goes live
+4. Delete `app/tokens` (and `app/api-test` if you don't need it) before the site goes live
 5. Delete the `docs/screenshots` folder and the Screenshots section of this README
 6. Add your own theme and layout. The pages are unstyled on purpose.
 
@@ -138,6 +140,7 @@ app/
   page.js                  Home: logged-in and logged-out views
   dashboard/page.js        Protected page
   tokens/page.js           Token viewer (learning tool)
+  api-test/page.js         Buttons that test the protected API
   api/protected/route.js   Protected API route
 lib/
   auth0.js                 The shared Auth0 client
