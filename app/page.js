@@ -22,7 +22,7 @@ export default async function Home() {
             <h1>Auth0 Starter</h1>
             <div>
                 <h2>User info</h2>
-                <p>Name: {session.user.name}</p>
+                <p>Name: {session.user.nickname}</p>
                 <p>Email: {session.user.email}</p>
                 <img src={session.user.picture} alt="user picture" />
             </div>
@@ -33,8 +33,11 @@ export default async function Home() {
                 <p>
                     <Link href="/dashboard">Dashboard</Link>
                 </p>
-                   <p>
+                <p>
                     <Link href="/tokens">Tokens</Link>
+                </p>
+                <p>
+                    <Link href="/api-test">Api test page</Link>
                 </p>
             </nav>
         </main>
