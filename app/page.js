@@ -1,7 +1,7 @@
 // server side auth0 client
 import { auth0 } from "@/lib/auth0";
 import Link from "next/link";
-// asynce because we have to wait for the session lookup
+// async because we have to wait for the session lookup
 export default async function Home() {
     // reads and decrypts the session cookie. returns null if not logged in.
     const session = await auth0.getSession();
@@ -11,8 +11,8 @@ export default async function Home() {
         return (
             <main>
                 <h1>Auth0 Starter</h1>
-                <p> ah ah ah you are not logged in</p>
-                {/* use <a> not <link> request goes through proxy.js to auth0 so it needs a full page load */}
+                <p>ah ah ah you are not logged in</p>
+                {/* use <a> not <Link> request goes through proxy.js to auth0 so it needs a full page load */}
                 <a href="/auth/login">Log in</a>
             </main>
         );
@@ -22,14 +22,11 @@ export default async function Home() {
             <h1>Auth0 Starter</h1>
             <div>
                 <h2>User info</h2>
-                <p>Name: {session.user.nickname}</p>
+                <p>Name: {session.user.name}</p>
                 <p>Email: {session.user.email}</p>
                 <img src={session.user.picture} alt="user picture" />
             </div>
             <nav>
-                <p>
-                    <a href="/auth/logout">Log out</a>
-                </p>
                 <p>
                     <Link href="/dashboard">Dashboard</Link>
                 </p>
@@ -37,7 +34,10 @@ export default async function Home() {
                     <Link href="/tokens">Tokens</Link>
                 </p>
                 <p>
-                    <Link href="/api-test">Api test page</Link>
+                    <Link href="/api-test">Api test</Link>
+                </p>
+                 <p>
+                    <a href="/auth/logout">Log out</a>
                 </p>
             </nav>
         </main>
